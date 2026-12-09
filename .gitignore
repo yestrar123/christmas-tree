@@ -1,0 +1,35 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+dist-ssr/
+coverage/
+
+# 本地环境变量（含 Supabase 公开配置或其它本地配置）
+.env
+.env.local
+.env.*.local
+
+# 日志
+*.log
+npm-debug.log*
+
+# 编辑器与系统
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+Thumbs.db
+
+# 测试产物
+test-results/
+playwright-report/
+
+# Supabase CLI 临时文件
+supabase/.temp/
+.branches/
+
+# 音频等大文件自行决定是否提交，但请确认拥有授权
+public/music/*.mp3
+public/music/*.m4a
