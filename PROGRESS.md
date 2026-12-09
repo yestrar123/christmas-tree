@@ -118,6 +118,21 @@
 - 生产构建预览验证：子路径资源 200、首页 / 无效邀请 / 收件人登录正常、无 Demo 入口、三张页面刷新后均正常。
 - 测试数据清理 SQL 已提供；两个测试 token 在清理执行前仍然有效。
 
+## 线上部署（2026-12-09）
+
+- GitHub 仓库：<https://github.com/yestrar123/christmas-tree>（Public）
+- GitHub Pages：<https://yestrar123.github.io/christmas-tree/>
+- 仓库 Variables：`VITE_SUPABASE_URL`、`VITE_SUPABASE_ANON_KEY`（均为公开客户端配置）
+- 首次部署 run `48253793588`：build 23s、deploy 9s，成功。
+- 线上验证：
+  - 首页、无效邀请页、收件人登录页均正常渲染；无 Demo 横幅、无测试解锁入口。
+  - 线上 JS / CSS 返回 200，SHA-256 与本地生产构建完全一致。
+  - 线上 bundle 已注入 Supabase URL 与 publishable key，未包含 Demo 开关。
+  - 无效邀请显示「邀请链接无效，或已被更换」；Supabase RPC 返回 400 属于预期。
+  - 移动端 390×844 截图检查通过；页面刷新正常（无效邀请首次约 6s、刷新约 3s，受大陆网络到 Pages 的下载速度影响）。
+- GitHub Actions 提示部分 action 的 Node 20 弃用警告（被强制使用 Node 24），不影响构建与部署。
+- 未使用任何付费服务；正式树、收件人账号、正式邀请、树顶信件与解锁时间均未改动。
+
 ## 当前测试结果（本机，2026-12-09）
 
 | 命令 | 结果 |

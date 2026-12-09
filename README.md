@@ -8,16 +8,25 @@
 
 | 模块 | 状态 |
 | --- | --- |
-| 圣诞树 SVG / 12 种挂饰 / 雪花星光 / 移动端布局 | ✅ 已完成并本地验证 |
-| 朋友四步留言流程 + 挂饰落树动画 | ✅ 已完成并本地验证 |
+| 圣诞树 SVG / 12 种挂饰 / 雪花星光 / 移动端布局 | ✅ 已完成并线上验证 |
+| 朋友四步留言流程 + 挂饰落树动画 | ✅ 已完成，真实数据库联调通过 |
 | Demo 演示模式（无数据库可预览） | ✅ 已完成并本地验证 |
-| Supabase 表结构 / RLS / 受限 RPC / 邀请 token | ✅ SQL 已编写，**待在你的 Supabase 执行**（见 SETUP.md） |
-| 收件人登录、定时解锁、已读、导出、树顶信件 | ✅ 前端与 SQL 已完成；Demo 已验证，真实库待迁移后联调 |
-| GitHub Actions + Pages 部署 | ✅ 工作流已写好，待推送仓库后启用 |
+| Supabase 表结构 / RLS / 受限 RPC / 邀请 token | ✅ 已执行并验证 |
+| 收件人登录、定时解锁、已读、导出、树顶信件 | ✅ 真实数据库联调通过；登录页已线上验证 |
+| GitHub Actions + Pages 部署 | ✅ 已部署并通过线上验证 |
 | 背景音乐 | ⬜ 仅保留替换入口（默认关闭） |
 | 微信内置浏览器实机测试 | ⬜ 未进行（README 中如实说明） |
 
 完整进度与已知问题见 [PROGRESS.md](./PROGRESS.md)。
+
+## 线上地址
+
+| 用途 | 地址 |
+| --- | --- |
+| 网站首页 / 朋友邀请入口 | <https://yestrar123.github.io/christmas-tree/> |
+| 朋友邀请链接格式 | `https://yestrar123.github.io/christmas-tree/#/i/<邀请 TOKEN>` |
+| 收件人登录 | <https://yestrar123.github.io/christmas-tree/#/recipient> |
+| GitHub 仓库 | <https://github.com/yestrar123/christmas-tree> |
 
 ## 技术栈
 
@@ -101,7 +110,7 @@ tests/            Vitest 测试
 
 ## 未完成 / 未验证
 
-- SQL 迁移尚未在你的 Supabase 项目执行（需要你手动运行，见 SETUP.md）。
-- 真实数据库联调（提交、解锁、特殊信件）将在迁移执行后进行。
-- 微信内置浏览器、iPhone Safari、Android Chrome 未做真机测试；已在桌面 Chromium 无头环境按 390×844 移动视口验证布局。
+- 微信内置浏览器、iPhone Safari、Android Chrome 未做真机测试；已在桌面 Chromium 无头环境按 390×844 移动视口验证线上布局。
+- 正式邀请 token 的有效提交路径由收件人 / 项目发起人手动验证；自动化联调使用的是临时测试 token，测试数据已清理。
+- 中国大陆网络访问 GitHub Pages 可能较慢：本机实测 IPv4 下载 438KB JS 曾出现长时间卡顿，IPv6 正常；建议在目标网络与真机上实测。
 - 背景音乐未提供授权音频文件。
